@@ -31,7 +31,9 @@ export default function App() {
     fetch(`${BASE}data/brain.json`).then((r) => r.json()).then(setBrain);
     fetch(`${BASE}data/subjects.json`).then((r) => r.json()).then((d) => {
       setMeta(d);
-      const s0 = d.subjects[0];
+      // default to the subject with the most recorded neurons (sub-11)
+      const s0 =
+        d.subjects.find((s) => s.id === "sub-11") || d.subjects[0];
       setSubjectId(s0.id);
       setSessionKey(s0.sessions[0].key);
     });
